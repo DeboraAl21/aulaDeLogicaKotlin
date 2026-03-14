@@ -1,0 +1,156 @@
+
+/**
+ * Função principal do programa Kotlin
+ * Esta função é o ponto de entrada da aplicação
+ * Todo programa Kotlin começa a executar aqui
+ */
+fun main() {
+    println("=== BEM-VINDO AO TUTORIAL DE KOTLIN ===\n")
+    println("Nicky vale ouro!")
+
+    // ============================================
+    // SEÇÃO 1: TIPOS DE VARIÁVEIS EM KOTLIN
+    // ============================================
+    println("\n--- VARIÁVEIS E CONSTANTES ---")
+
+    // String: Texto (sequência de caracteres)
+    var nome = "Nicky" // var = variável mutável (pode ser alterada)
+    println("Nome (String): $nome")
+
+    // Constante: Valor que NÃO pode ser alterado após atribuição
+    val CPF = "123.456.789-00" // val = constante imutável
+    println("CPF (String constante): $CPF")
+
+    // Int: Número inteiro (sem casas decimais)
+    var idade = 18
+    println("Idade (Int): $idade")
+
+    // Double: Número decimal com alta precisão (até 15 casas decimais)
+    var altura = 1.6002050692
+    println("Altura (Double): $altura")
+
+    // Float: Número decimal com menos precisão que Double (até 6-7 casas)
+    var temperatura = 36.5f // Note o 'f' no final para indicar Float
+    println("Temperatura (Float): $temperatura")
+
+    // Boolean: Valores verdadeiro (true) ou falso (false)
+    var isStudent = true
+    println("É estudante (Boolean): $isStudent")
+
+    // Val com constante em MAIÚSCULAS (convenção Kotlin para constantes)
+    val AMAR_OS_ALUNOS = true
+    println("Amar os alunos (Boolean constante): $AMAR_OS_ALUNOS")
+
+    // Char: Caractere único(sempre entre aspas simples)
+    var letra = 'A'
+    println("Letra (Char): $letra")
+
+    println("\n--- RESUMO DAS INFORMAÇÕES DE NICKY ---")
+    println("Nome: $nome")
+    println("Idade: $idade")
+    println("Altura: $altura m²")
+
+    // ============================================
+    // SEÇÃO 2: OPERAÇÕES ARITMÉTICAS
+    // ============================================
+    println("\n--- OPERAÇÕES ARITMÉTICAS ---")
+    println("Usando o valor de idade: $idade")
+
+    // Adição: Soma dois números
+    var soma = idade + 2
+    println("Adição (idade + 2): $idade + 2 = $soma")
+
+    // Multiplicação: Multiplica dois números
+    var multiplicacao = idade * 2
+    println("Multiplicação (idade × 2): $idade × 2 = $multiplicacao")
+
+    // Divisão: Divide um número pelo outro (resultado é inteiro se ambos forem Int)
+    var divisao = idade / 2
+    println("Divisão (idade ÷ 2): $idade ÷ 2 = $divisao")
+
+    // Subtração: Subtrai um número de outro
+    var subtracao = idade - 2
+    println("Subtração (idade - 2): $idade - 2 = $subtracao")
+
+    // Resto (Módulo): Retorna o resto da divisão
+    var resto = idade % 2
+    println("Resto da divisão (idade % 2): $idade % 2 = $resto")
+
+    // ============================================
+    // SEÇÃO 3: ESTRUTURAS CONDICIONAIS (IF/ELSE)
+    // ============================================
+    println("\n--- ESTRUTURAS CONDICIONAIS ---")
+
+    // A estrutura if/else permite executar código diferente baseado em uma condição
+    // Se a condição for verdadeira, o bloco if é executado
+    // Se for falsa, o bloco else é executado
+
+    if (2 > 1) {
+        println("Comparação verdadeira: 2 > 1 ✓")
+        println("Este bloco é executado quando a condição é true (verdadeira)")
+    } else {
+        println("Comparação falsa: 2 > 1")
+        println("Este bloco seria executado quando a condição é false (falsa)")
+    }
+
+    // Exemplo com variáveis
+    if (idade >= 18) {
+        println("Nicky é maior de idade (idade >= 18)")
+    } else {
+        println("Nicky é menor de idade")
+    }
+
+    // ============================================
+    // SEÇÃO 4: ENTRADA DO USUÁRIO E ESTRUTURA WHEN
+    // ============================================
+    println("\n--- ENTRADA DO USUÁRIO ---")
+
+    // readln() é uma função que lê a entrada do usuário como String (texto)
+    // toInt() converte a String em um número inteiro (Int)
+    // Usamos a estrutura when para executar códigos diferentes baseado no valor
+
+    var dia_da_semana: Int
+    print("Informe um número de 1 a 7 (para descobrir o dia da semana): ")
+
+    dia_da_semana = readln().toInt()
+    // readln() lê a entrada do usuário como String
+    // toInt() converte para Int
+
+    // A estrutura when é semelhante ao switch em outras linguagens
+    // Ela compara o valor com diferentes casos (cases)
+    when (dia_da_semana) {
+        1 -> println("Domingo") // Se dia_da_semana for 1, imprime "Domingo"
+        2 -> println("Segunda-feira")
+        3 -> println("Terça-feira")
+        4 -> println("Quarta-feira")
+        5 -> println("Quinta-feira")
+        6 -> println("Sexta-feira")
+        7 -> println("Sábado")
+        else -> println("Número inválido! Por favor, informe um número de 1 a 7.")
+        // else é usado quando nenhum dos casos anteriores corresponde
+    }
+
+    // ============================================
+    // SEÇÃO 5: ESTRUTURAS DE REPETIÇÃO (LOOPS)
+    // ============================================
+    println("\n--- LOOP FOR ---")
+    println("Um loop for permite repetir um bloco de código várias vezes")
+    println("Neste exemplo, vamos imprimir números de 1 a 10:\n")
+
+    // for (i in 1..10) significa: execute o bloco para cada valor de i de 1 até 10
+    // O operador .. cria um intervalo (range) que inclui ambos os números
+    // A variável i começa com 1 e aumenta de 1 em 1 até atingir 10
+    for (i in 1..10) {
+        println("Número: $i")
+    }
+
+    println("\n--- OUTRO EXEMPLO DE LOOP ---")
+    println("Múltiplos de 3 de 1 a 10:")
+
+    // Outro exemplo: imprimir apenas números específicos
+    for (i in 1..10) {
+        if (i % 3 == 0) { // Se i é divisível por 3 (resto é 0)
+            println("$i é múltiplo de 3")
+        }
+    }
+}
